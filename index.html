@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assam Government Calendar 2027</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Dimmed cell state when filtered or searched */
+        .cell-dimmed {
+            opacity: 0.22;
+            filter: grayscale(60%);
+        }
+
+        /* Print Styles for clean PDF/Paper output */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .year-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+            .month-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                padding: 8px !important;
+            }
+            .day-cell {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+            }
+        }
+        .print-only {
+            display: none;
+        }
+
+        /* Modal animation */
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-crimson-100 selection:text-crimson-800">
+
+    <!-- Main App Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 print-container">
+
+        <!-- Header Section -->
+        <header class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-6 print-shadow-none">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <!-- Decorative Assam State Calendar Emblem (Inline SVG) -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-crimson-700 to-rose-600 text-white flex items-center justify-center shadow-md shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+                                Assam Government Calendar 2027
+                            </h1>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-700 border border-crimson-200">
+                                Official Holiday List
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-500 mt-1 font-medium">
+                            General Administration Department, Dispur, Guwahati
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Header Actions: View Toggle & Print -->
+                <div class="flex flex-wrap items-center gap-2.5 no-print">
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="View Mode">
+                        <button id="btn-view-year" onclick="setView('year')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm">
+                            Full Year Grid
+                        </button>
+                        <button id="btn-view-month" onclick="setView('month')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+                            Monthly View
+                        </button>
+                    </div>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        Print Calendar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Stats Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-100">
+                <div class="bg-crimson-50/70 border border-crimson-100 rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-crimson-700">Gazetted Holidays</p>
+                        <p id="stat-gazetted" class="text-xl sm:text-2xl font-bold text-crimson-800">37</p>
+                    </div>
+                    <span class="w-3 h-3 rounded-full bg-crimson-600"></span>
+                </div>
+                <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-amber-700">Restricted (Non-Overlap)</p>
+                        <p id="stat-restricted" class="text-xl sm:text-2xl font-bold text-amber-800">34</p>
+                    </div>
+                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                </div>
+                <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-indigo-700">Half Holiday (1 PM)</p>
+                        <p id="stat-half" class="text-xl sm:text-2xl font-bold text-indigo-800">1</p>
+                    </div>
+                    <span class="w-3 h-3 rounded-full bg-indigo-600"></span>
+                </div>
+                <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-blue-700">Bank Closing Holiday</p>
+                        <p id="stat-bank" class="text-xl sm:text-2xl font-bold text-blue-800">1</p>
+                    </div>
+                    <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls: Filter Pills & Search Bar -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-6 no-print">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2" id="filter-pills">
+                    <button data-filter="all" onclick="setFilter('all')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-900 text-white border-slate-900">
+                        All Days
+                    </button>
+                    <button data-filter="gazetted" onclick="setFilter('gazetted')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-crimson-50 hover:text-crimson-700 hover:border-crimson-200">
+                        Full Holidays
+                    </button>
+                    <button data-filter="restricted" onclick="setFilter('restricted')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200">
+                        Restricted Holidays
+                    </button>
+                    <button data-filter="special" onclick="setFilter('special')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200">
+                        Half / Bank Holidays
+                    </button>
+                    <button data-filter="saturday" onclick="setFilter('saturday')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-slate-900">
+                        2nd &amp; 4th Saturdays
+                    </button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative w-full lg:w-72">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+                    </svg>
+                    <input
+                        id="search-input"
+                        type="text"
+                        placeholder="Search holiday or month..."
+                        oninput="handleSearch(this.value)"
+                        class="w-full pl-10 pr-9 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-crimson-500/20 focus:border-crimson-500 text-sm transition-all"
+                    >
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Color-coded Legend -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-md bg-crimson-600 border border-crimson-700 inline-block"></span>
+                    <span class="font-medium">Full / Gazetted Holiday</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-md bg-amber-400 border border-amber-500 inline-block"></span>
+                    <span class="font-medium">Restricted Holiday</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-md bg-indigo-600 border border-indigo-700 inline-block"></span>
+                    <span class="font-medium">Half Holiday (1 PM) / Bank Holiday</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-md bg-slate-200 border border-slate-300 inline-block"></span>
+                    <span class="font-medium">2nd &amp; 4th Saturday / Sunday</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Banner (shown when searching) -->
+        <div id="search-banner" class="hidden mb-6 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm no-print">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800">
+                    Matching Holidays (<span id="search-count">0</span>)
+                </h3>
+                <button onclick="clearSearch()" class="text-xs font-semibold text-crimson-700 hover:underline">Clear search</button>
+            </div>
+            <div id="search-results-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- FULL YEAR GRID VIEW -->
+        <main id="year-view" class="year-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- Months will be rendered here via JS -->
+        </main>
+
+        <!-- MONTHLY DETAILED VIEW -->
+        <main id="month-view" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Calendar Card -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <button onclick="changeMonth(-1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors" aria-label="Previous Month">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <div class="text-center">
+                            <h2 id="monthly-title" class="text-xl sm:text-2xl font-bold text-slate-900">January 2027</h2>
+                            <p id="monthly-subtitle" class="text-xs text-slate-500 mt-0.5">Select any highlighted date for details</p>
+                        </div>
+                        <button onclick="changeMonth(1)" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors" aria-label="Next Month">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Quick Month Selector Pills -->
+                    <div id="month-selector-pills" class="flex flex-wrap gap-1.5 justify-center mb-5"></div>
+
+                    <!-- Weekday Headers -->
+                    <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        <div class="text-crimson-600">Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+
+                    <!-- Month Grid -->
+                    <div id="monthly-grid" class="grid grid-cols-7 gap-2"></div>
+                </div>
+
+                <!-- Holiday Sidebar -->
+                <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col">
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Holidays This Month</h3>
+                    <p id="sidebar-month-label" class="text-xs text-slate-500 mb-4">January 2027</p>
+                    <div id="monthly-sidebar-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-[520px] pr-1"></div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Footer Notes -->
+        <footer class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 text-xs sm:text-sm text-slate-600 print-shadow-none">
+            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-crimson-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Important Notes (Govt. of Assam Notification, 2027)
+            </h4>
+            <ul class="space-y-1.5 list-disc list-inside text-slate-600">
+                <li><strong>Restricted Holidays:</strong> Each employee may be allowed to avail <strong>2 (two) days</strong> as Restricted Holidays during the year 2027.</li>
+                <li><strong>Saturdays:</strong> All <strong>2nd and 4th Saturdays</strong> are observed as holidays; all other Saturdays will be full working days.</li>
+                <li><strong>Local Holidays:</strong> District Commissioners are allowed to declare <strong>1 (one) local holiday</strong> under N.I. Act 1881 (except Kamrup(M)). General Administration Department is authorized to declare <strong>2 (two) local holidays</strong> for Kamrup(M) District.</li>
+                <li><strong>Overlap Rule:</strong> When a Restricted Holiday falls on the same date as a Full/Gazetted Holiday (Apr 21, May 20, Aug 15, Oct 31, Nov 24), only the Full/Gazetted Holiday is reflected on the calendar.</li>
+            </ul>
+            <p class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-400 flex flex-wrap justify-between gap-2">
+                <span>Source: General Administration Department, Dispur, Guwahati (e-file No. 221561/445)</span>
+                <span>Year 2027 Calendar</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden modal-animate">
+            <div id="modal-header" class="p-5 text-white bg-crimson-700 flex items-start justify-between gap-3">
+                <div>
+                    <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white mb-2">
+                        Gazetted Holiday
+                    </span>
+                    <h3 id="modal-title" class="text-xl font-bold leading-snug">Festival Name</h3>
+                </div>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white/20 transition-colors" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="flex items-center gap-3 text-slate-700">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <p id="modal-date" class="text-base font-bold text-slate-900">15 January 2027</p>
+                        <p id="modal-day" class="text-xs font-medium text-slate-500">Friday</p>
+                    </div>
+                </div>
+                <div id="modal-note-box" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 leading-relaxed">
+                    Offices under the Government of Assam and all Revenue and Magisterial Courts remain closed on this day.
+                </div>
+                <div class="flex justify-end pt-1">
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Exact holiday data from Government of Assam (GAD) Holiday List 2027
+        const GAZETTED_HOLIDAYS = {
+            "2027-01-15": "Magh Bihu & Tusu Puja",
+            "2027-01-16": "Tusu Puja (Magh Bihu)",
+            "2027-01-23": "Netaji's Birthday",
+            "2027-01-26": "Republic Day / Gwthar Bathou San",
+            "2027-01-31": "Me-Dam-Me-Phi",
+            "2027-02-17": "Ali Aye Ligang",
+            "2027-02-20": "Bir Chilaray Divas",
+            "2027-03-10": "Id-Ul-Fitr",
+            "2027-03-22": "Dol Jatra",
+            "2027-03-26": "Good Friday",
+            "2027-04-14": "Bohag Bihu",
+            "2027-04-15": "Bohag Bihu",
+            "2027-04-16": "Bohag Bihu",
+            "2027-04-21": "Sati Sadhani Divas",
+            "2027-05-01": "May Day",
+            "2027-05-07": "Tithi of Damodar Deva",
+            "2027-05-17": "Id-ul-Zuha",
+            "2027-05-20": "Buddha Purnima",
+            "2027-05-21": "Janmotsav of Sri Sri Madhabdeva",
+            "2027-08-15": "Independence Day",
+            "2027-08-22": "Tirubhav Tithi of Sri Sri Madhabdeva",
+            "2027-08-25": "Janmastomi",
+            "2027-09-02": "Tirubhav Tithi of Srimanta Sankardeva",
+            "2027-09-11": "Karam Puja",
+            "2027-10-02": "Birthday of Mahatma Gandhi",
+            "2027-10-07": "Durga Puja",
+            "2027-10-08": "Durga Puja",
+            "2027-10-09": "Durga Puja",
+            "2027-10-10": "Vijoya Dashomi / Janmotsav of Sri Sri Sankardeva",
+            "2027-10-18": "Kati Bihu",
+            "2027-10-28": "Kali Puja & Diwali",
+            "2027-10-31": "Bhatri Dwitiya",
+            "2027-11-04": "Chhath Puja",
+            "2027-11-14": "Guru Nanak's Birthday",
+            "2027-11-24": "Lachit Divas",
+            "2027-12-02": "Asom Divas (Su-ka-Pha Divas)",
+            "2027-12-25": "Christmas Day"
+        };
+
+        const HALF_HOLIDAYS = {
+            "2027-10-15": "Lakshmi Puja (Half Holiday from 1 PM)"
+        };
+
+        const BANK_HOLIDAYS = {
+            "2027-04-01": "Annual Closing of Bank Accounts"
+        };
+
+        // Non-overlapping Restricted Holidays (excluding Apr 21, May 20, Aug 15, Oct 31, Nov 24)
+        const RESTRICTED_HOLIDAYS = {
+            "2027-01-01": "New Year's Day",
+            "2027-01-05": "Rongker Karkli",
+            "2027-01-14": "Uruka of Magh Bihu",
+            "2027-01-17": "Silpi Divas",
+            "2027-01-24": "Shab-E-Barat",
+            "2027-01-27": "Busu Dima Festival",
+            "2027-02-16": "Karbi-Dehal-Kachir Dom",
+            "2027-03-06": "Sivaratri",
+            "2027-03-07": "Lailatur Qadar",
+            "2027-03-13": "Baha Parab",
+            "2027-03-15": "Khring Khring Baithow Puja",
+            "2027-03-24": "Tora Chira Bihu",
+            "2027-03-27": "Easter Saturday",
+            "2027-04-18": "Birthday of Gurudev Kalicharan Brahma",
+            "2027-04-19": "Mahabir Jayanti",
+            "2027-04-22": "Moran Bihu",
+            "2027-05-11": "Tithi of Gopal Dev",
+            "2027-05-24": "Motak Roja Swargadeo Sarbnanda Singha Divas",
+            "2027-06-04": "Tithi of Hari Dev",
+            "2027-06-11": "Birthday of Sri Sri Krishnaguru",
+            "2027-06-20": "Death Anniversary of Bishnu Prasad Rabha",
+            "2027-06-30": "Hul Divas",
+            "2027-07-05": "Rath Yatra",
+            "2027-07-13": "Birthday of Nepali Poet Bhanu Bhakta Acharya",
+            "2027-08-13": "Death Anniversary of Bir Tikendrajit",
+            "2027-09-05": "Nau Khai Festival",
+            "2027-09-16": "Birthday of Sri Sri Thakur Anukul Chandra",
+            "2027-11-01": "Kuki Chavang Kut",
+            "2027-11-07": "Wangala Festival",
+            "2027-11-19": "Bir Raghav Moran Divas",
+            "2027-12-05": "Sikpui Ruoi (Harvest Festival of Hmar community)",
+            "2027-12-10": "Martyr's Day",
+            "2027-12-12": "Gaan Ngai",
+            "2027-12-24": "Christmas Eve"
+        };
+
+        const MONTHS = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        const MONTHS_SHORT = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+        ];
+        const DAYS_SHORT = ["S", "M", "T", "W", "T", "F", "S"];
+        const DAYS_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+        // State
+        let currentView = 'year'; // 'year' | 'month'
+        let currentFilter = 'all'; // 'all' | 'gazetted' | 'restricted' | 'special' | 'saturday'
+        let currentMonth = 0; // 0-11
+        let searchQuery = '';
+
+        // Format date as YYYY-MM-DD
+        function formatKey(year, month, day) {
+            const m = String(month + 1).padStart(2, '0');
+            const d = String(day).padStart(2, '0');
+            return `${year}-${m}-${d}`;
+        }
+
+        // Check if a given date is the 2nd or 4th Saturday
+        function getSaturdayNumber(year, month, day) {
+            const date = new Date(year, month, day);
+            if (date.getDay() !== 6) return 0;
+            return Math.ceil(day / 7);
+        }
+
+        // Resolve holiday info for a date with strict priority:
+        // Gazetted > Half/Bank > Restricted > 2nd/4th Saturday > Sunday
+        function getDayInfo(year, month, day) {
+            const key = formatKey(year, month, day);
+            const dateObj = new Date(year, month, day);
+            const dow = dateObj.getDay();
+            const satNum = getSaturdayNumber(year, month, day);
+            const is2ndOr4thSat = (satNum === 2 || satNum === 4);
+
+            if (GAZETTED_HOLIDAYS[key]) {
+                return {
+                    key, year, month, day, dow, is2ndOr4thSat,
+                    type: 'gazetted',
+                    label: 'Gazetted Holiday',
+                    name: GAZETTED_HOLIDAYS[key],
+                    note: 'Offices under the Government of Assam and all Revenue and Magisterial Courts remain closed on this day.'
+                };
+            }
+            if (HALF_HOLIDAYS[key]) {
+                return {
+                    key, year, month, day, dow, is2ndOr4thSat,
+                    type: 'half',
+                    label: 'Half Holiday (at 1:00 PM)',
+                    name: HALF_HOLIDAYS[key],
+                    note: 'Government offices and Revenue/Magisterial Courts close at 1:00 PM.'
+                };
+            }
+            if (BANK_HOLIDAYS[key]) {
+                return {
+                    key, year, month, day, dow, is2ndOr4thSat,
+                    type: 'bank',
+                    label: 'Bank Holiday',
+                    name: BANK_HOLIDAYS[key],
+                    note: 'No Public Transaction in Nationalized Banks on this day (Annual Closing of Bank Accounts).'
+                };
+            }
+            if (RESTRICTED_HOLIDAYS[key]) {
+                return {
+                    key, year, month, day, dow, is2ndOr4thSat,
+                    type: 'restricted',
+                    label: 'Restricted Holiday',
+                    name: RESTRICTED_HOLIDAYS[key],
+                    note: 'Employees may avail up to 2 (two) Restricted Holidays in 2027 from the notified list.'
+                };
+            }
+            if (is2ndOr4thSat) {
+                return {
+                    key, year, month, day, dow, is2ndOr4thSat: true,
+                    type: 'saturday',
+                    label: satNum === 2 ? '2nd Saturday Holiday' : '4th Saturday Holiday',
+                    name: satNum === 2 ? '2nd Saturday' : '4th Saturday',
+                    note: 'All 2nd and 4th Saturdays are observed as holidays in Government offices.'
+                };
+            }
+            if (dow === 0) {
+                return {
+                    key, year, month, day, dow, is2ndOr4thSat: false,
+                    type: 'sunday',
+                    label: 'Sunday',
+                    name: 'Sunday',
+                    note: 'Weekly holiday.'
+                };
+            }
+            return {
+                key, year, month, day, dow, is2ndOr4thSat: false,
+                type: 'working',
+                label: 'Working Day',
+                name: '',
+                note: ''
+            };
+        }
+
+        // Check if day matches current filter
+        function matchesFilter(info) {
+            if (currentFilter === 'all') return true;
+            if (currentFilter === 'gazetted') return info.type === 'gazetted';
+            if (currentFilter === 'restricted') return info.type === 'restricted';
+            if (currentFilter === 'special') return info.type === 'half' || info.type === 'bank';
+            if (currentFilter === 'saturday') return info.type === 'saturday' || info.is2ndOr4thSat;
+            return true;
+        }
+
+        // Check if day matches search query
+        function matchesSearch(info) {
+            if (!searchQuery.trim()) return true;
+            const q = searchQuery.toLowerCase().trim();
+            const monthName = MONTHS[info.month].toLowerCase();
+            return (
+                (info.name && info.name.toLowerCase().includes(q)) ||
+                monthName.includes(q) ||
+                (info.label && info.label.toLowerCase().includes(q))
+            );
+        }
+
+        // Styling classes for day cells
+        function getCellClasses(info, isLarge = false) {
+            const base = isLarge
+                ? 'h-16 sm:h-20 p-1.5 sm:p-2 rounded-xl border flex flex-col justify-between transition-all'
+                : 'h-9 sm:h-10 rounded-lg border flex flex-col items-center justify-center text-xs sm:text-sm font-semibold transition-all relative';
+
+            let color = 'bg-white border-slate-100 text-slate-700 hover:bg-slate-50';
+            if (info.type === 'gazetted') {
+                color = 'bg-crimson-600 border-crimson-700 text-white hover:bg-crimson-700 cursor-pointer shadow-sm';
+            } else if (info.type === 'restricted') {
+                color = 'bg-amber-100 border-amber-300 text-amber-900 hover:bg-amber-200 cursor-pointer';
+            } else if (info.type === 'half' || info.type === 'bank') {
+                color = 'bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700 cursor-pointer shadow-sm';
+            } else if (info.type === 'saturday') {
+                color = 'bg-slate-200/80 border-slate-300 text-slate-700 hover:bg-slate-300 cursor-pointer';
+            } else if (info.type === 'sunday') {
+                color = 'bg-slate-100 border-slate-200 text-crimson-600';
+            }
+
+            const filterOk = matchesFilter(info);
+            const searchOk = matchesSearch(info);
+            const dimmed = (!filterOk || (searchQuery.trim() && !searchOk)) ? 'cell-dimmed' : '';
+
+            return `${base} ${color} ${dimmed}`;
+        }
+
+        // Render Full Year Grid View (12 months)
+        function renderYearGrid() {
+            const container = document.getElementById('year-view');
+            container.innerHTML = '';
+
+            for (let m = 0; m < 12; m++) {
+                const firstDay = new Date(2027, m, 1).getDay();
+                const daysInMonth = new Date(2027, m + 1, 0).getDate();
+
+                // Count holidays in this month for badge
+                let gazCount = 0;
+                let resCount = 0;
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const info = getDayInfo(2027, m, d);
+                    if (info.type === 'gazetted') gazCount++;
+                    if (info.type === 'restricted') resCount++;
+                }
+
+                const card = document.createElement('section');
+                card.className = 'month-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col';
+
+                let headerHtml = `
+                    <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
+                        <button onclick="openMonthInDetail(${m})" class="text-left group cursor-pointer">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-crimson-700 transition-colors">
+                                ${MONTHS[m]} <span class="text-slate-400 font-medium text-sm">2027</span>
+                            </h2>
+                        </button>
+                        <div class="flex items-center gap-1.5 text-[11px] font-semibold">
+                            ${gazCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-crimson-50 text-crimson-700 border border-crimson-200" title="Gazetted Holidays">${gazCount} Full</span>` : ''}
+                            ${resCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200" title="Restricted Holidays">${resCount} RH</span>` : ''}
+                        </div>
+                    </div>
+                `;
+
+                let weekdaysHtml = `<div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-1.5">`;
+                DAYS_SHORT.forEach((wd, idx) => {
+                    weekdaysHtml += `<div class="${idx === 0 ? 'text-crimson-500' : ''}">${wd}</div>`;
+                });
+                weekdaysHtml += `</div>`;
+
+                let gridHtml = `<div class="grid grid-cols-7 gap-1">`;
+                for (let empty = 0; empty < firstDay; empty++) {
+                    gridHtml += `<div class="h-9 sm:h-10"></div>`;
+                }
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const info = getDayInfo(2027, m, d);
+                    const isClickable = info.type !== 'working' && info.type !== 'sunday';
+                    const titleAttr = info.name ? `title="${info.name} (${info.label})"` : '';
+                    const clickAttr = isClickable ? `onclick="openModal('${info.key}')"` : '';
+                    gridHtml += `
+                        <div class="day-cell ${getCellClasses(info, false)}" ${titleAttr} ${clickAttr}>
+                            <span>${d}</span>
+                        </div>
+                    `;
+                }
+                gridHtml += `</div>`;
+
+                // Mini list of Gazetted Holidays in this month
+                let monthHolidays = [];
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const info = getDayInfo(2027, m, d);
+                    if (info.type === 'gazetted' || info.type === 'half' || info.type === 'bank') {
+                        monthHolidays.push(info);
+                    }
+                }
+                let listHtml = '';
+                if (monthHolidays.length > 0) {
+                    listHtml = `<div class="mt-3 pt-2.5 border-t border-slate-100 space-y-1">`;
+                    monthHolidays.forEach(h => {
+                        const dotColor = h.type === 'gazetted' ? 'bg-crimson-600' : 'bg-indigo-600';
+                        listHtml += `
+                            <button onclick="openModal('${h.key}')" class="w-full text-left flex items-center gap-2 text-[11px] text-slate-600 hover:text-slate-900 truncate cursor-pointer">
+                                <span class="w-1.5 h-1.5 rounded-full ${dotColor} shrink-0"></span>
+                                <span class="font-semibold text-slate-800 shrink-0">${h.day} ${MONTHS_SHORT[h.month]}:</span>
+                                <span class="truncate">${h.name}</span>
+                            </button>
+                        `;
+                    });
+                    listHtml += `</div>`;
+                }
+
+                card.innerHTML = headerHtml + weekdaysHtml + gridHtml + listHtml;
+                container.appendChild(card);
+            }
+        }
+
+        // Render Monthly Detailed View
+        function renderMonthlyView() {
+            document.getElementById('monthly-title').textContent = `${MONTHS[currentMonth]} 2027`;
+            document.getElementById('sidebar-month-label').textContent = `${MONTHS[currentMonth]} 2027`;
+
+            // Month selector pills
+            const pillContainer = document.getElementById('month-selector-pills');
+            pillContainer.innerHTML = MONTHS_SHORT.map((name, idx) => `
+                <button onclick="selectMonth(${idx})" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${idx === currentMonth ? 'bg-crimson-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                    ${name}
+                </button>
+            `).join('');
+
+            const grid = document.getElementById('monthly-grid');
+            grid.innerHTML = '';
+
+            const firstDay = new Date(2027, currentMonth, 1).getDay();
+            const daysInMonth = new Date(2027, currentMonth + 1, 0).getDate();
+
+            for (let empty = 0; empty < firstDay; empty++) {
+                grid.innerHTML += `<div class="h-16 sm:h-20 rounded-xl bg-slate-50/50 border border-dashed border-slate-100"></div>`;
+            }
+
+            const sidebarHolidays = [];
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const info = getDayInfo(2027, currentMonth, d);
+                const isClickable = info.type !== 'working' && info.type !== 'sunday';
+                const clickAttr = isClickable ? `onclick="openModal('${info.key}')"` : '';
+
+                if (info.type !== 'working' && info.type !== 'sunday') {
+                    sidebarHolidays.push(info);
+                }
+
+                const badgeHtml = (info.name && info.type !== 'sunday')
+                    ? `<span class="text-[10px] leading-tight font-medium line-clamp-2 opacity-95">${info.name}</span>`
+                    : '';
+
+                grid.innerHTML += `
+                    <div class="${getCellClasses(info, true)}" ${clickAttr}>
+                        <span class="text-xs sm:text-sm font-bold">${d}</span>
+                        ${badgeHtml}
+                    </div>
+                `;
+            }
+
+            // Render Sidebar List
+            const sidebar = document.getElementById('monthly-sidebar-list');
+            if (sidebarHolidays.length === 0) {
+                sidebar.innerHTML = `<p class="text-sm text-slate-400 py-6 text-center">No notified holidays this month.</p>`;
+            } else {
+                sidebar.innerHTML = sidebarHolidays.map(h => {
+                    let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+                    if (h.type === 'gazetted') badgeClass = 'bg-crimson-50 text-crimson-700 border-crimson-200';
+                    else if (h.type === 'restricted') badgeClass = 'bg-amber-50 text-amber-800 border-amber-200';
+                    else if (h.type === 'half' || h.type === 'bank') badgeClass = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+
+                    return `
+                        <button onclick="openModal('${h.key}')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all flex items-start gap-3 cursor-pointer">
+                            <div class="w-11 h-11 rounded-xl ${badgeClass} border flex flex-col items-center justify-center shrink-0">
+                                <span class="text-[10px] font-bold uppercase leading-none">${MONTHS_SHORT[h.month]}</span>
+                                <span class="text-base font-extrabold leading-tight">${h.day}</span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm font-bold text-slate-900 leading-snug">${h.name}</p>
+                                <p class="text-xs text-slate-500 mt-0.5">${DAYS_FULL[h.dow]} &bull; ${h.label}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Render Search Results Banner
+        function renderSearchBanner() {
+            const banner = document.getElementById('search-banner');
+            const list = document.getElementById('search-results-list');
+            const countEl = document.getElementById('search-count');
+
+            if (!searchQuery.trim()) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const matches = [];
+            for (let m = 0; m < 12; m++) {
+                const daysInMonth = new Date(2027, m + 1, 0).getDate();
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const info = getDayInfo(2027, m, d);
+                    if (info.type !== 'working' && info.type !== 'sunday' && matchesSearch(info)) {
+                        matches.push(info);
+                    }
+                }
+            }
+
+            countEl.textContent = matches.length;
+            banner.classList.remove('hidden');
+
+            if (matches.length === 0) {
+                list.innerHTML = `<p class="text-sm text-slate-400 col-span-full">No holidays found matching "${searchQuery}".</p>`;
+            } else {
+                list.innerHTML = matches.map(h => {
+                    let dot = 'bg-slate-400';
+                    if (h.type === 'gazetted') dot = 'bg-crimson-600';
+                    else if (h.type === 'restricted') dot = 'bg-amber-500';
+                    else if (h.type === 'half' || h.type === 'bank') dot = 'bg-indigo-600';
+
+                    return `
+                        <button onclick="openModal('${h.key}')" class="text-left p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full ${dot} shrink-0"></span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-slate-900 truncate">${h.name}</p>
+                                <p class="text-[11px] text-slate-500">${h.day} ${MONTHS_SHORT[h.month]} 2027 &bull; ${h.label}</p>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        // View & Navigation Controls
+        function setView(view) {
+            currentView = view;
+            const yearEl = document.getElementById('year-view');
+            const monthEl = document.getElementById('month-view');
+            const btnYear = document.getElementById('btn-view-year');
+            const btnMonth = document.getElementById('btn-view-month');
+
+            if (view === 'year') {
+                yearEl.classList.remove('hidden');
+                monthEl.classList.add('hidden');
+                btnYear.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm';
+                btnMonth.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+                renderYearGrid();
+            } else {
+                yearEl.classList.add('hidden');
+                monthEl.classList.remove('hidden');
+                btnMonth.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-sm';
+                btnYear.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+                renderMonthlyView();
+            }
+        }
+
+        function openMonthInDetail(monthIdx) {
+            currentMonth = monthIdx;
+            setView('month');
+        }
+
+        function selectMonth(monthIdx) {
+            currentMonth = monthIdx;
+            renderMonthlyView();
+        }
+
+        function changeMonth(delta) {
+            currentMonth = (currentMonth + delta + 12) % 12;
+            renderMonthlyView();
+        }
+
+        // Filter Control
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const isActive = btn.dataset.filter === filter;
+                if (isActive) {
+                    btn.className = 'filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-900 text-white border-slate-900';
+                } else {
+                    btn.className = 'filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+                }
+            });
+            if (currentView === 'year') renderYearGrid();
+            else renderMonthlyView();
+        }
+
+        // Search Control
+        function handleSearch(val) {
+            searchQuery = val;
+            document.getElementById('clear-search').classList.toggle('hidden', !val.trim());
+            renderSearchBanner();
+            if (currentView === 'year') renderYearGrid();
+            else renderMonthlyView();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+        }
+
+        // Modal Controls
+        function openModal(dateKey) {
+            const [y, m, d] = dateKey.split('-').map(Number);
+            const info = getDayInfo(y, m - 1, d);
+
+            const modal = document.getElementById('detail-modal');
+            const header = document.getElementById('modal-header');
+            const badge = document.getElementById('modal-badge');
+            const title = document.getElementById('modal-title');
+            const dateEl = document.getElementById('modal-date');
+            const dayEl = document.getElementById('modal-day');
+            const noteEl = document.getElementById('modal-note-box');
+
+            header.className = 'p-5 text-white flex items-start justify-between gap-3 ';
+            if (info.type === 'gazetted') header.className += 'bg-gradient-to-r from-crimson-700 to-rose-600';
+            else if (info.type === 'restricted') header.className += 'bg-gradient-to-r from-amber-600 to-orange-500';
+            else if (info.type === 'half' || info.type === 'bank') header.className += 'bg-gradient-to-r from-indigo-700 to-blue-600';
+            else header.className += 'bg-gradient-to-r from-slate-700 to-slate-600';
+
+            badge.textContent = info.label;
+            title.textContent = info.name;
+            dateEl.textContent = `${info.day} ${MONTHS[info.month]} ${info.year}`;
+            dayEl.textContent = DAYS_FULL[info.dow];
+            noteEl.textContent = info.note;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'detail-modal') closeModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initial Render
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('stat-gazetted').textContent = Object.keys(GAZETTED_HOLIDAYS).length;
+            document.getElementById('stat-restricted').textContent = Object.keys(RESTRICTED_HOLIDAYS).length;
+            document.getElementById('stat-half').textContent = Object.keys(HALF_HOLIDAYS).length;
+            document.getElementById('stat-bank').textContent = Object.keys(BANK_HOLIDAYS).length;
+            renderYearGrid();
+        });
+    </script>
+</body>
+</html>
