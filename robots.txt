@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Block internal search, sorting, and utility paths that create duplicate URLs
+Disallow: /search
+Disallow: /*?*sort=
+Disallow: /*?*view=
+Disallow: /*?*print=
+
+Sitemap: https://assamcalender.online/sitemap_index.xml
