@@ -7,4 +7,4 @@ Disallow: /*?*sort=
 Disallow: /*?*view=
 Disallow: /*?*print=
 
-Sitemap: https://assamcalender.online/sitemap_index.xml
+Sitemap: https://assamcalender.online/sitemap.xml
