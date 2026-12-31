@@ -95,7 +95,11 @@
     <style>
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: #f8fafc;
+            background-image:url(./img/bg.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             color: #0f172a;
         }
 
@@ -190,13 +194,35 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-crimson-100 selection:text-crimson-800">
 
-    <!-- Main App Container -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 print-container">
+<!-- Main App Container -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 print-container">
 
-        <!-- Header Section -->
-        <header class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-6 print-shadow-none">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<!-- Header Section -->
+<header class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-6 print-shadow-none">
+<!--navigation Bar-->     
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 border-t border-slate-100 no-print">
+  <a href="/archive" class="bg-green-50/70 border border-crimson-100 rounded-xl p-3 flex items-center justify-center text-center text-sm font-extrabold text-crimson-700">
+    Previous Calendars
+  </a>
+  <a href="/notifications" class="bg-green-50/70 border border-crimson-100 rounded-xl p-3 flex items-center justify-center text-center text-sm font-extrabold text-crimson-700">
+    Governtment Notifications
+  </a>
+  <a href="/blog" class="bg-green-50/70 border border-crimson-100 rounded-xl p-3 flex items-center justify-center text-center text-sm font-extrabold text-crimson-700">
+    Blog posts
+  </a>
+  <a href="/jobs" class="bg-green-50/70 border border-crimson-100 rounded-xl p-3 flex items-center justify-center text-center text-sm font-extrabold text-crimson-700">
+    Job Notifications
+  </a>
+  <a href="/about" class="bg-green-50/70 border border-crimson-100 rounded-xl p-3 flex items-center justify-center text-center text-sm font-extrabold text-crimson-700">
+    About
+  </a>
+</div>
+
+        <!--ggfffg-->        
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pt-5">
                 <div class="flex items-start gap-4">
+    
+
                     <!-- Decorative Assam State Calendar Emblem (Inline SVG) -->
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-crimson-700 to-rose-600 text-white flex items-center justify-center shadow-md shrink-0">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -714,29 +740,29 @@
 
         // Styling classes for day cells
         function getCellClasses(info, isLarge = false) {
-            const base = isLarge
-                ? 'h-20 sm:h-24 p-1.5 sm:p-2 rounded-xl border flex flex-col justify-between transition-all relative'
-                : 'h-9 sm:h-10 rounded-lg border flex flex-col items-center justify-center text-xs sm:text-sm font-semibold transition-all relative';
+    const base = isLarge
+        ? 'aspect-square min-w-0 min-h-0 p-1 sm:p-2 rounded-xl border flex flex-col justify-between transition-all relative'
+        : 'aspect-square min-w-0 min-h-0 rounded-lg border flex flex-col items-center justify-center text-xs sm:text-sm font-bold transition-all relative';
 
-            let color = 'bg-white border-slate-100 text-slate-700 hover:bg-slate-50';
+    let color = 'bg-white border-slate-100 text-slate-700 hover:bg-slate-50';
 
-            // All Sundays, 2nd Saturdays, and 4th Saturdays MUST have red background
-            if (info.isWeekendRed || info.type === 'gazetted') {
-                color = 'bg-red-600 border-red-700 text-white hover:bg-red-700 cursor-pointer shadow-sm';
-            } else if (info.type === 'half' || info.type === 'bank') {
-                color = 'bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700 cursor-pointer shadow-sm';
-            } else if (info.type === 'restricted') {
-                // Light yellow color for Restricted Holidays
-                color = 'bg-yellow-100 border-yellow-300 text-yellow-900 hover:bg-yellow-200 cursor-pointer';
-            }
+    // All Sundays, 2nd Saturdays, and 4th Saturdays MUST have red background
+    if (info.isWeekendRed || info.type === 'gazetted') {
+        color = 'bg-red-600 border-red-700 text-white hover:bg-red-700 cursor-pointer shadow-sm';
+    } else if (info.type === 'half' || info.type === 'bank') {
+        color = 'bg-indigo-600 border-indigo-700 text-white hover:bg-indigo-700 cursor-pointer shadow-sm';
+    } else if (info.type === 'restricted') {
+        // Light yellow color for Restricted Holidays
+        color = 'bg-yellow-100 border-yellow-300 text-yellow-900 hover:bg-yellow-200 cursor-pointer';
+    }
 
-            const todayClass = info.isToday ? 'today-highlight' : '';
-            const filterOk = matchesFilter(info);
-            const searchOk = matchesSearch(info);
-            const dimmed = (!filterOk || (searchQuery.trim() && !searchOk)) ? 'cell-dimmed' : '';
+    const todayClass = info.isToday ? 'today-highlight' : '';
+    const filterOk = matchesFilter(info);
+    const searchOk = matchesSearch(info);
+    const dimmed = (!filterOk || (searchQuery.trim() && !searchOk)) ? 'cell-dimmed' : '';
 
-            return `${base} ${color} ${todayClass} ${dimmed}`;
-        }
+    return `${base} ${color} ${todayClass} ${dimmed}`;
+}
 
         // Render Full Year Grid View (12 months)
         function renderYearGrid() {
